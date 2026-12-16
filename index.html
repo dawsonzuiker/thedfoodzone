@@ -291,20 +291,23 @@ header{padding:26px 0 34px}
 main{padding-block:34px 64px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;padding-bottom:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px}}
-.tile{display:block;text-decoration:none;perspective:900px;-webkit-tap-highlight-color:transparent}
-.box{position:relative;display:block;aspect-ratio:1;transform-style:preserve-3d;transition:transform .12s}
+.tile{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.box{position:relative;display:block;aspect-ratio:1;transition:transform .12s}
 .base,.front,.inside{position:absolute;inset:0;border:4px solid var(--ink);border-radius:14px}
 .base{background:var(--kraft);box-shadow:0 10px 0 -1px #b87f3f,0 10px 0 3px var(--ink)}
 .base svg{position:absolute;inset:5%;width:90%;height:90%}
-.lid{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .15s}
-.front,.inside{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.lid{position:absolute;inset:0;transform-origin:50% 0;transition:transform .15s}
+.inside{display:none}
+#stage .box,#stage .lid{transform-style:preserve-3d}
+#stage .inside{display:block}
+#stage .front,#stage .inside{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .front{background:var(--paper);display:grid;place-items:center;text-align:center;padding:12%}
 .front::before{content:"";position:absolute;inset:7px;border:5px solid var(--c);border-radius:6px}
 .front b{font-size:clamp(23px,7vw,44px);color:var(--c)}
 .front img{position:absolute;left:16%;top:16%;width:68%;height:68%;object-fit:contain}
 .inside{background:var(--kraft);transform:rotateX(180deg)}
 .tile:active .box{transform:translateY(5px)}
-@media(hover:hover){.tile:hover .lid{transform:rotateX(14deg)}}
+@media(hover:hover){.tile:hover .lid{transform:perspective(900px) rotateX(14deg)}}
 #stage{position:fixed;inset:0;z-index:9;perspective:1500px;overflow:hidden;pointer-events:auto}
 #stage i{position:absolute;inset:0;background:var(--brick) 50% 0/180px}
 #stage .box{position:absolute;transition:none}
